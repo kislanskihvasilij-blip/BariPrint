@@ -12,11 +12,7 @@ crumb: Проекты
 
 <section class="wrap sec" aria-label="Выполненные проекты">
 <ul class="masonry">
-<li><figure><button type="button" data-lbox="/assets/img/proekt-dsok-rodnik-700.webp" data-cap="ДСОК «Родник»"><span class="frame">[[img proekt-dsok-rodnik | Вывеска детского санаторно-оздоровительного комплекса «Родник» | (min-width: 640px) 46vw, 92vw]]</span><span class="vh">Открыть фото</span></button><figcaption>ДСОК «Родник»</figcaption></figure></li>
-<li><figure><button type="button" data-lbox="/assets/img/proekt-a-studio-mazhor-700.webp" data-cap="Вывеска «А Студио и Мажор»"><span class="frame">[[img proekt-a-studio-mazhor | Вывеска «А Студио и Мажор», Краснодар | (min-width: 640px) 46vw, 92vw]]</span><span class="vh">Открыть фото</span></button><figcaption>Вывеска «А Студио и Мажор»</figcaption></figure></li>
-<li><figure><button type="button" data-lbox="/assets/img/proekt-greciya-700.webp" data-cap="Вывеска и оформление для коттеджного посёлка «Греция»"><span class="frame">[[img proekt-greciya | Баннерное ограждение коттеджного посёлка «Греция» | (min-width: 640px) 46vw, 92vw]]</span><span class="vh">Открыть фото</span></button><figcaption>Вывеска и оформление для коттеджного посёлка «Греция»</figcaption></figure></li>
-<li><figure><button type="button" data-lbox="/assets/img/proekt-tc-lyubimyy-700.webp" data-cap="Вывеска для ТЦ «Любимый»"><span class="frame">[[img proekt-tc-lyubimyy | Объёмные буквы на фасаде торгового центра | (min-width: 640px) 46vw, 92vw]]</span><span class="vh">Открыть фото</span></button><figcaption>Вывеска для ТЦ «Любимый»</figcaption></figure></li>
-<li><figure><button type="button" data-lbox="/assets/img/proekt-bristol-700.webp" data-cap="Вывеска для сети «Бристоль»"><span class="frame">[[img proekt-bristol | Вывеска магазина сети «Бристоль», Краснодар | (min-width: 640px) 46vw, 92vw]]</span><span class="vh">Открыть фото</span></button><figcaption>Вывеска для сети «Бристоль»</figcaption></figure></li>
+{{projects_keis}}
 </ul>
 </section>
 
@@ -26,7 +22,4 @@ crumb: Проекты
 
 {{> cta}}
 
-<dialog class="lbox" id="lbox" aria-label="Фото проекта">
-<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="700" height="525" alt="">
-<p><span data-lbox-cap></span><button class="sheet__x" type="button" data-lbox-close aria-label="Закрыть">[[i close]]</button></p>
-</dialog>
+{{> lbox}}

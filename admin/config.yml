@@ -1,0 +1,222 @@
+# Sveltia CMS: https://sveltiacms.app/docs  (the site is rebuilt by Vercel after every commit)
+# Sign in: "Sign In with Token" + a GitHub fine-grained personal access token
+# (repository kislanskihvasilij-blip/BariPrint only, Contents: Read and write). OAuth can be added later.
+
+backend:
+  name: github
+  repo: kislanskihvasilij-blip/BariPrint
+  branch: main
+
+# shortcut: uploads are served as-is (no resize on Vercel); optimise them into assets/img locally later
+# outside /assets/img, which is cached as immutable for a year: re-uploads under the same name must show up
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+site_url: https://bari-print.ru
+
+collections:
+  - name: settings
+    label: Настройки
+    files:
+      - name: settings
+        label: Контакты и реквизиты
+        file: content/settings.json
+        fields:
+          - { name: phone, label: "Телефон (как показывать)", widget: string, hint: "+7 (964) 894-38-38" }
+          - { name: phone_tel, label: "Телефон для звонка", widget: string, pattern: ['^\+\d{10,15}$', "Формат: +79648943838"] }
+          - { name: email, label: Почта, widget: string }
+          - { name: city, label: Город, widget: string }
+          - { name: street, label: "Адрес (улица, дом)", widget: string }
+          - { name: postcode, label: Индекс, widget: string }
+          - { name: region, label: Регион, widget: string }
+          - name: geo
+            label: Координаты (для карты)
+            widget: object
+            fields:
+              - { name: lat, label: Широта, widget: string, pattern: ['^\d+\.\d+$', "Например 45.06221"] }
+              - { name: lon, label: Долгота, widget: string, pattern: ['^\d+\.\d+$', "Например 38.989947"] }
+          - { name: hours, label: "Часы работы (текст)", widget: string, hint: "Пн–Пт 9:00–18:00" }
+          - { name: opens, label: "Открытие (для поисковиков)", widget: string, pattern: ['^\d\d:\d\d$', "ЧЧ:ММ"] }
+          - { name: closes, label: "Закрытие (для поисковиков)", widget: string, pattern: ['^\d\d:\d\d$', "ЧЧ:ММ"] }
+          - { name: telegram, label: Telegram (ссылка), widget: string, pattern: ['^https://', "Ссылка начинается с https://"] }
+          - { name: max, label: MAX (ссылка), widget: string, pattern: ['^https://', "Ссылка начинается с https://"] }
+          - { name: vk, label: ВКонтакте (ссылка), widget: string, pattern: ['^https://', "Ссылка начинается с https://"] }
+          - name: legal
+            label: Реквизиты
+            widget: object
+            fields:
+              - { name: name, label: "Полное название (ИП …)", widget: string }
+              - { name: person, label: ФИО предпринимателя, widget: string }
+              - { name: inn, label: ИНН, widget: string, hint: "Пробелы для удобства чтения можно оставить" }
+              - { name: ogrn, label: ОГРН, widget: string }
+              - { name: oktmo, label: ОКТМО, widget: string }
+              - { name: okpo, label: ОКПО, widget: string }
+              - { name: okved_main, label: ОКВЭД основной, widget: string }
+              - { name: okved_extra, label: ОКВЭД дополнительные, widget: string }
+              - { name: bank_inn, label: ИНН банка, widget: string }
+              - { name: bank_kpp, label: КПП банка, widget: string }
+              - { name: bank_address, label: Юридический адрес банка, widget: string }
+              - { name: bank_contacts, label: Контакты банка, widget: string }
+
+  - name: uslugi
+    label: Направления
+    label_singular: Направление
+    folder: content/uslugi
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Название, widget: string }
+      - { name: slug, label: "Адрес страницы (/uslugi/…)", widget: string, pattern: ['^[a-z0-9-]+$', "Только латиница, цифры и дефис"], hint: "Задаётся при создании. Не меняйте у существующего направления: адрес берётся из имени файла." }
+      - { name: order, label: Порядок в списках, widget: number, value_type: int, min: 1 }
+      - { name: short, label: "Кратко (одна строка для списков)", widget: string }
+      - { name: seo_title, label: "SEO: заголовок вкладки", widget: string }
+      - { name: seo_description, label: "SEO: описание", widget: text }
+      - { name: lead, label: Вводный абзац, widget: text }
+      - { name: hero, label: Главное фото, widget: image }
+      - { name: hero_alt, label: "Описание главного фото (alt)", widget: string }
+      - { name: body, label: Текст страницы, required: false, widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [], hint: "Можно: абзацы, подзаголовки, списки, жирный, курсив, ссылки. Длинное тире не используйте." }
+      - name: offers
+        label: Что делаем
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Заголовок, widget: string }
+          - { name: text, label: Текст, widget: text }
+      - { name: materials, label: Материалы и изделия, widget: list, required: false, field: { name: item, label: Пункт, widget: string } }
+      - name: examples
+        label: Примеры работ
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Фото, widget: image }
+          - { name: alt, label: "Описание фото (alt)", widget: string }
+          - { name: caption, label: Подпись, widget: string }
+      - { name: prices, label: Таблица цен, widget: string, required: false, hint: "id вкладки из «Цены»: banner, plenka, beklit-roll-up, bumaga, holst, dop-uslugi. Пусто: без цен." }
+      - name: faq
+        label: Вопросы и ответы
+        widget: list
+        required: false
+        fields:
+          - { name: q, label: Вопрос, widget: string }
+          - { name: a, label: Ответ, widget: text }
+      - { name: related, label: Связанные направления, widget: relation, collection: uslugi, value_field: "{{fields.slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false }
+
+  - name: proekty
+    label: Проекты
+    label_singular: Проект
+    folder: content/proekty
+    format: json
+    extension: json
+    create: true
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Название, widget: string }
+      - { name: image, label: Фото, widget: image }
+      - { name: alt, label: "Описание фото (alt)", widget: string }
+      - { name: caption, label: Подпись, widget: string }
+      - { name: direction, label: Направление, widget: relation, collection: uslugi, value_field: "{{fields.slug}}", search_fields: [title], display_fields: [title] }
+      - { name: order, label: "Порядок на странице «Наши проекты»", widget: number, value_type: int, min: 1 }
+      - { name: home, label: "Место на главной", widget: number, value_type: int, min: 0, default: 0, hint: "0: не показывать на главной. 1: первая (большая) карточка, дальше 2, 3, 4, 5." }
+
+  - name: prices
+    label: Цены
+    files:
+      - name: prices
+        label: Цены
+        file: content/prices.json
+        fields:
+          - { name: note, label: Примечание над таблицей, widget: text }
+          - name: tabs
+            label: Вкладки
+            widget: list
+            summary: "{{tab}}"
+            fields:
+              - { name: id, label: "id (латиница, для страниц направлений)", widget: string, pattern: ['^[a-z0-9-]+$', "Только латиница, цифры и дефис"] }
+              - { name: tab, label: Название вкладки, widget: string }
+              - { name: caption, label: Подпись таблицы (для экранных дикторов), widget: string }
+              - name: columns
+                label: Колонки
+                widget: list
+                summary: "{{label}}"
+                fields:
+                  - { name: label, label: Заголовок, widget: string }
+                  - { name: note, label: Пояснение, widget: string, required: false }
+              - name: rows
+                label: Строки
+                widget: list
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Материал или услуга, widget: string }
+                  - { name: note, label: "Пояснение (ширина рулона и т.п.)", widget: string, required: false }
+                  - { name: prices, label: "Цены по колонкам («нет»: недоступно)", widget: list, field: { name: price, label: Цена, widget: string } }
+
+  - name: otzyvy
+    label: Отзывы
+    files:
+      - name: otzyvy
+        label: Отзывы
+        file: content/otzyvy.json
+        fields:
+          - name: items
+            label: Отзывы
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Имя, widget: string }
+              - { name: topic, label: "Что заказывали", widget: string }
+              - { name: text, label: Отзыв, widget: text }
+
+  - name: faq
+    label: FAQ
+    files:
+      - name: faq
+        label: Частые вопросы (главная)
+        file: content/faq.json
+        fields:
+          - name: items
+            label: Вопросы
+            widget: list
+            summary: "{{q}}"
+            fields:
+              - { name: q, label: Вопрос, widget: string }
+              - { name: a, label: Ответ, required: false, widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [], hint: "Можно: абзацы, подзаголовки, списки, жирный, курсив, ссылки. Длинное тире не используйте." }
+              - { name: maket, label: "Добавить к ответу требования к макету", widget: boolean, default: false, required: false }
+
+  - name: numbers
+    label: Цифры
+    files:
+      - name: numbers
+        label: Цифры
+        file: content/numbers.json
+        fields:
+          - name: items
+            label: Цифры
+            widget: list
+            summary: "{{value}} {{label}}"
+            fields:
+              - { name: value, label: Число, widget: string, hint: "Например 1350+" }
+              - { name: label, label: Подпись, widget: string }
+
+  - name: clients
+    label: Клиенты
+    files:
+      - name: clients
+        label: Клиенты
+        file: content/clients.json
+        fields:
+          - name: items
+            label: Логотипы
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Название (alt), widget: string }
+              - { name: logo, label: Логотип (лучше SVG), widget: image }
+              - { name: width, label: Ширина, widget: number, value_type: int, required: false }
+              - { name: height, label: Высота, widget: number, value_type: int, required: false }

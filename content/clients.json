@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "name": "СДЭК",
+      "logo": "/assets/img/klient-sdek.svg",
+      "width": 160,
+      "height": 45
+    },
+    {
+      "name": "Ресторанный комплекс «Победа»",
+      "logo": "/assets/img/klient-pobeda.svg",
+      "width": 76,
+      "height": 100
+    },
+    {
+      "name": "ЭДМИ",
+      "logo": "/assets/img/klient-edmi.svg",
+      "width": 160,
+      "height": 64
+    },
+    {
+      "name": "Детский санаторно-оздоровительный комплекс «Родник»",
+      "logo": "/assets/img/klient-rodnik.svg",
+      "width": 150,
+      "height": 100
+    },
+    {
+      "name": "Строительная компания «Эталон»",
+      "logo": "/assets/img/klient-etalon.svg",
+      "width": 100,
+      "height": 97
+    },
+    {
+      "name": "Логотип клиента",
+      "logo": "/assets/img/klient-6.svg",
+      "width": 100,
+      "height": 96
+    }
+  ]
+}

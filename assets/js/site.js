@@ -76,7 +76,7 @@
   }
 
   /* ---------- scroll reveal: rise + fade + light blur, staggered; failsafe never leaves content hidden ---------- */
-  const RV = '.sec__head, .svc__list, .svc__foot, .nums__list > li, .prices__main, .bento > li, .dir, .proj > li, .proj__more, '
+  const RV = '.sec__head, .svc__list, .svc__foot, .nums__list > li, .prices__main, .bento > li, .offers > li, .ucards > li, .usteps, .ubody, .proj > li, .proj__more, '
     + '.rail, .process__panels, .rev__panels, .rev__tabs, .faq__list, .find, .clients ul, .cta__sheet, .card, .req, .opt, .masonry > li, .grid2 > figure, .dl > div';
   function reveal() {
     if (reduce || !('IntersectionObserver' in window)) return;
@@ -276,9 +276,9 @@
   function header() {
     const nav = $('.nav[data-drop]');
     if (nav) liquidDrop(nav, $$('.nav__a', nav), () => $('.nav__a[aria-current="page"]', nav));
-    const btn = $('.nav__sub > button');
-    const sub = btn && document.getElementById(btn.getAttribute('aria-controls'));
-    if (sub) {
+    $$('.nav__sub > button').forEach((btn) => { // «Услуги» and «Клиентам»
+      const sub = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!sub) return;
       const wrap = btn.parentElement;
       let t = 0;
       const set = (open) => { clearTimeout(t); btn.setAttribute('aria-expanded', String(open)); sub.classList.toggle('is-open', open); };
@@ -291,7 +291,7 @@
       wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sub.classList.contains('is-open')) { set(false); btn.focus(); } });
       wrap.addEventListener('focusout', (e) => { if (!wrap.contains(e.relatedTarget)) set(false); });
       document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) set(false); });
-    }
+    });
     const mm = $('#mmenu');
     const burger = $('.hdr__burger');
     if (mm && burger && mm.showModal) {

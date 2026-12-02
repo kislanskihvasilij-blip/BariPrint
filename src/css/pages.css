@@ -1,0 +1,106 @@
+/* Direction pages (/uslugi, /uslugi/<slug>) and the lead form. Appended to site.css by tools/build.py. */
+
+/* hero: H1 + lead + CTAs on the left, photo in crop marks on the right */
+.uhero{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:center}
+.uhero__text{grid-column:1/8}
+.uhero__text .lead{max-width:52ch}
+.uhero__cta{margin-top:32px}
+.uhero__media{grid-column:8/13;margin:12px}
+.uhero__media .frame{border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/3;background:var(--sheet-2)}
+.uhero__media img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1023px){.uhero__text,.uhero__media{grid-column:1/-1}}
+@media (max-width:639px){.uhero__cta .btn{flex:1 1 100%}}
+
+/* «Что делаем»: numbered sheets, numbers in mono like a spec sheet */
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.offer{display:flex;flex-direction:column;gap:10px;height:100%;padding:clamp(20px,2.2vw,28px);border-radius:var(--r-lg);background:var(--sheet);box-shadow:var(--sh-1)}
+.offer__n{font-family:var(--mono);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent-text);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.offer h3{font-size:1.1875rem;font-weight:650;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.offer p{color:var(--ink-2);font-size:.9375rem;line-height:1.5}
+@media (max-width:1279px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639px){.offers{grid-template-columns:1fr}}
+
+/* body copy (CMS Markdown) + materials sheet */
+.ubody{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:start}
+.ubody__text{grid-column:1/8}
+.ubody__text h2{font-size:var(--fs-h3);font-weight:650;line-height:1.2;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.ubody__text h2:first-child{margin-top:0}
+.ubody__text h3{color:var(--ink)}
+.ubody__text :is(ul,ol){display:grid;gap:6px;padding-left:22px;color:var(--ink-2)}
+.ubody__text ul{list-style:disc}
+.ubody__text ol{list-style:decimal}
+.ubody__text li::marker{color:var(--accent-ink);font-family:var(--mono);font-size:.875em}
+.ubody__text strong{color:var(--ink)}
+.ubody__aside{grid-column:9/13;position:sticky;top:calc(var(--hdr-h) + 16px);padding:clamp(20px,2.4vw,28px);border-radius:var(--r-lg);background:var(--sheet);box-shadow:var(--sh-1)}
+.ubody__aside .eyebrow{margin-bottom:0}
+.ubody__aside .chips{margin-top:16px}
+@media (max-width:1023px){.ubody__text,.ubody__aside{grid-column:1/-1;position:static}}
+
+.ptable-scroll{overflow-x:auto;border-radius:var(--r-lg)}
+
+/* shared process rail (static, six steps) */
+.usteps{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.usteps::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:24px;height:2px;background:var(--accent)}
+.usteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.usteps .step__ico{background:var(--accent-ink);color:#fff}
+.usteps b{font-size:1.0625rem;font-weight:650}
+.usteps small{font-size:.875rem;color:var(--ink-3);line-height:1.35}
+.usteps__more{margin-top:24px}
+@media (max-width:1023px){
+  .usteps{grid-template-columns:repeat(3,1fr);row-gap:28px}
+  .usteps::before{display:none}
+}
+@media (max-width:639px){
+  .usteps{grid-template-columns:1fr;gap:12px;padding-left:4px}
+  .usteps li{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;text-align:left}
+  .usteps .step__ico{grid-row:1/3}
+  .usteps b{align-self:end}
+  .usteps small{align-self:start}
+}
+
+/* direction cards: /uslugi index + related directions */
+.ucards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ucard{display:flex;flex-direction:column;height:100%;padding:10px 10px 18px;border-radius:var(--r-lg);background:var(--sheet);box-shadow:var(--sh-1);color:var(--ink);text-decoration:none;transition:transform var(--d-2) var(--ease-out),box-shadow var(--d-2)}
+.ucard:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.ucard__img{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/10;background:var(--sheet-2)}
+.ucard__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.ucard:hover .ucard__img img{transform:scale(1.04)}
+.ucard__t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 8px 0;font-size:1.1875rem;font-weight:650;letter-spacing:-.01em}
+.ucard__t .i{color:var(--accent-ink);transition:transform var(--d-2) var(--ease-out)}
+.ucard:hover .ucard__t .i{transform:translate(3px,-3px)}
+.ucard__s{padding:6px 8px 0;color:var(--ink-2);font-size:.9375rem;line-height:1.45}
+@media (max-width:1023px){.ucards--all{grid-template-columns:repeat(2,minmax(0,1fr))}.ucard__t{font-size:1.0625rem}}
+@media (max-width:639px){.ucards{grid-template-columns:1fr}}
+
+/* lead form dialog: centred sheet, bottom sheet on phones. No JS -> no way to open it, so hide its triggers */
+html:not(.js) [data-lead]{display:none}
+.leadbox{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:18px 22px 22px;border:1px solid var(--glass-edge);border-radius:var(--r-xl);background:var(--sheet);color:var(--ink);box-shadow:var(--sh-2);overflow:auto}
+.leadbox::backdrop{background:rgb(18 20 23/.45)}
+.leadbox__intro{margin-bottom:16px;color:var(--ink-2);font-size:.9375rem}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:.9375rem}
+.field :is(input,select,textarea){width:100%;min-height:48px;padding:10px 14px;border:1px solid rgb(18 20 23/.22);border-radius:var(--r-md);background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+.field textarea{resize:vertical;min-height:88px}
+.field :is(input,select,textarea):focus-visible{outline:2px solid var(--accent-ink);outline-offset:1px;border-color:var(--accent-ink)}
+.field [aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
+.field__err{color:#B3261E;font-size:var(--fs-sm);font-weight:500}
+.field--check{grid-template-columns:24px 1fr;align-items:start;column-gap:10px}
+.field--check input{width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--accent-ink)}
+.field--check label{font-weight:500;line-height:1.45}
+.field--check .field__err{grid-column:2}
+.leadbox__submit{width:100%;margin-top:6px}
+.leadbox__msg{font-size:var(--fs-h3);font-weight:650;line-height:1.3;letter-spacing:-.01em;margin:8px 0 22px;text-wrap:balance}
+.leadbox__msg:focus{outline:none}
+.leadbox__done .btn{flex:1 1 200px}
+@media (prefers-reduced-motion:no-preference){
+  .leadbox[open]{animation:leadIn var(--d-3) var(--ease-out)}
+}
+@keyframes leadIn{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:639px){
+  .leadbox{width:100%;max-width:none;margin:auto 0 0;border-radius:var(--r-xl) var(--r-xl) 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
+.mmenu__list .sub__all a{display:flex;align-items:center;gap:8px;color:var(--accent-text);font-weight:600}
+.mmenu__list .sub__all .i{width:18px;height:18px}
+@media (max-width:639px){.offer{padding:18px;gap:6px}.offer__n{padding-bottom:8px}}
+/* 10 directions on 3 columns: the first and last cards run wide so no row is left with an orphan */
+@media (min-width:1024px){.ucards--all>li:is(:first-child,:last-child){grid-column:span 2}.ucards--all>li:is(:first-child,:last-child) .ucard__img{aspect-ratio:33/10}}

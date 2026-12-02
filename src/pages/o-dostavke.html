@@ -12,9 +12,9 @@ crumb: Доставка
 
 <section class="wrap sec" aria-label="Способы получения заказа">
 <div class="opts">
-<div class="opt"><span class="opt__logo">[[i pin]]</span><h2 class="h3">Самовывоз</h2><p>Краснодар, ул. Зиповская, 5в, лит.&nbsp;С, 350024. Пн–Пт 9:00–18:00.</p><a class="tlink" href="https://yandex.ru/maps/?ll=38.989947%2C45.06221&amp;z=16&amp;pt=38.989947%2C45.06221%2Cpm2rdm" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах [[i arrow]]</a></div>
-<div class="opt"><span class="opt__logo">[[i box]]</span><h2 class="h3">Яндекс Доставка</h2><p>Стоимость и сроки доставки уточняйте по телефону <a href="tel:+79648943838">+7 (964) 894-38-38</a>.</p></div>
-<div class="opt"><span class="opt__logo"><img src="/assets/img/klient-sdek.svg" width="160" height="45" alt="" loading="lazy"></span><h2 class="h3">СДЭК</h2><p>Доставляем во все регионы России. Стоимость и сроки уточняйте по телефону <a href="tel:+79648943838">+7 (964) 894-38-38</a>.</p></div>
+<div class="opt"><span class="opt__logo">[[i pin]]</span><h2 class="h3">Самовывоз</h2><p>{{s.city}}, {{s.street}}, {{s.postcode}}. {{s.hours}}.</p><a class="tlink" href="https://yandex.ru/maps/?ll={{s.geo.lon}}%2C{{s.geo.lat}}&amp;z=16&amp;pt={{s.geo.lon}}%2C{{s.geo.lat}}%2Cpm2rdm" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах [[i arrow]]</a></div>
+<div class="opt"><span class="opt__logo">[[i box]]</span><h2 class="h3">Яндекс Доставка</h2><p>Стоимость и сроки доставки уточняйте по телефону <a href="tel:{{s.phone_tel}}">{{s.phone}}</a>.</p></div>
+<div class="opt"><span class="opt__logo"><img src="/assets/img/klient-sdek.svg" width="160" height="45" alt="" loading="lazy"></span><h2 class="h3">СДЭК</h2><p>Доставляем во все регионы России. Стоимость и сроки уточняйте по телефону <a href="tel:{{s.phone_tel}}">{{s.phone}}</a>.</p></div>
 </div>
 </section>
 
@@ -24,7 +24,7 @@ crumb: Доставка
 <div class="faq__list">
 <details class="faq__item"><summary>Возможно ли оформить доставку заказа?</summary><div class="faq__a"><p>Работаем с сервисами Яндекс Доставка и СДЭК. Доставляем во все регионы России.</p></div></details>
 <details class="faq__item"><summary>Как быстро вы выполняете заказ?</summary><div class="faq__a"><p>Сроки выполнения зависят от объёма и сложности заказа. Стандартные заказы обычно готовы в течение 2–3 рабочих дней. Срочные заказы возможны по согласованию.</p></div></details>
-<details class="faq__item"><summary>Можно ли забрать заказ самостоятельно?</summary><div class="faq__a"><p>Да, в Краснодаре по адресу ул. Зиповская, 5в, лит.&nbsp;С, с понедельника по пятницу с 9:00 до 18:00. Перед визитом позвоните, чтобы уточнить готовность заказа.</p></div></details>
+<details class="faq__item"><summary>Можно ли забрать заказ самостоятельно?</summary><div class="faq__a"><p>Да, в Краснодаре по адресу {{s.street}}, с понедельника по пятницу с 9:00 до 18:00. Перед визитом позвоните, чтобы уточнить готовность заказа.</p></div></details>
 </div>
 </div>
 </section>

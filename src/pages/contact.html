@@ -1,6 +1,6 @@
 <!--
 title: Контакты Бари Принт — адрес и телефон в Краснодаре
-description: Бари Принт: Краснодар, ул. Зиповская, 5в, лит. С. Тел. +7 (964) 894-38-38, Пн–Пт 9:00–18:00. Telegram, VK, MAX, email.
+description: Бари Принт: {{s.city}}, {{s.street}}. Тел. {{s.phone}}, {{s.hours}}. Telegram, VK, MAX, email.
 path: /contact
 crumb: Контакты
 -->
@@ -13,13 +13,13 @@ crumb: Контакты
 <section class="wrap sec contact" aria-label="Как связаться">
 <div class="contact__info">
 <dl class="info">
-<div><dt>Телефон</dt><dd><a class="find__tel" href="tel:+79648943838">+7 (964) 894-38-38</a></dd></div>
-<div><dt>Почта</dt><dd><a href="mailto:Bariprint23@yandex.ru">Bariprint23@yandex.ru</a></dd></div>
-<div><dt>Адрес</dt><dd>Краснодар, ул. Зиповская, 5в, лит.&nbsp;С, 350024<br><span class="na">микрорайон Завод измерительных приборов</span></dd></div>
-<div><dt>Часы работы</dt><dd>Пн–Пт 9:00–18:00</dd></div>
+<div><dt>Телефон</dt><dd><a class="find__tel" href="tel:{{s.phone_tel}}">{{s.phone}}</a></dd></div>
+<div><dt>Почта</dt><dd><a href="mailto:{{s.email}}">{{s.email}}</a></dd></div>
+<div><dt>Адрес</dt><dd>{{s.city}}, {{s.street}}, {{s.postcode}}<br><span class="na">микрорайон Завод измерительных приборов</span></dd></div>
+<div><dt>Часы работы</dt><dd>{{s.hours}}</dd></div>
 </dl>
 <div class="mgrid">
-<a href="tel:+79648943838">[[i phone]]Позвонить</a><a href="https://t.me/BariPrint" target="_blank" rel="noopener noreferrer">[[i tg]]Telegram</a><a href="https://max.ru/u/f9LHodD0cOI9589jqY76bFRSaPPkosjoE7GcbVjQLxqnlvlsxVHP6u1AeuU" target="_blank" rel="noopener noreferrer">[[i max]]MAX</a><a href="https://vk.com/bariprint" target="_blank" rel="noopener noreferrer">[[i vk]]ВКонтакте</a>
+<a href="tel:{{s.phone_tel}}">[[i phone]]Позвонить</a><a href="{{s.telegram}}" target="_blank" rel="noopener noreferrer">[[i tg]]Telegram</a><a href="{{s.max}}" data-max target="_blank" rel="noopener noreferrer">[[i max]]MAX</a><a href="{{s.vk}}" target="_blank" rel="noopener noreferrer">[[i vk]]ВКонтакте</a>
 </div>
 {{> routes}}
 </div>
