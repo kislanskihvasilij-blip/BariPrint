@@ -124,6 +124,33 @@ collections:
       - { name: direction, label: Направление, widget: relation, collection: uslugi, value_field: "{{fields.slug}}", search_fields: [title], display_fields: [title] }
       - { name: order, label: "Порядок на странице «Наши проекты»", widget: number, value_type: int, min: 1 }
       - { name: home, label: "Место на главной", widget: number, value_type: int, min: 0, default: 0, hint: "0: не показывать на главной. 1: первая (большая) карточка, дальше 2, 3, 4, 5." }
+      - { name: summary, label: "Коротко (одна строка под заголовком)", widget: string, hint: "Страница проекта: /keis/имя-файла. Длинное тире не используйте." }
+      - { name: story, label: "История: что было нужно клиенту и что было сложно", required: false, widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Абзацы, списки, жирный, курсив, ссылки. Длинное тире не используйте." }
+      - { name: quote, label: "Цитата (крупно, от лица компании)", required: false, widget: text, hint: "Например: Было непросто, но мы справились. Кавычки ставятся сами." }
+      - name: challenges
+        label: Задачи и решения
+        widget: list
+        required: false
+        summary: "{{task}}"
+        hint: "Лучше 3 или 4 пары."
+        fields:
+          - { name: task, label: Задача, widget: string }
+          - { name: solution, label: Решение, widget: text }
+      - name: concessions
+        label: "Шли навстречу (уступки клиенту)"
+        widget: list
+        required: false
+        field: { name: text, label: Пункт, widget: text }
+      - { name: result, label: Результат, required: false, widget: text }
+      - name: gallery
+        label: "Дополнительные фото (главное фото показывается всегда)"
+        widget: list
+        required: false
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: Фото, widget: image }
+          - { name: alt, label: "Описание фото (alt)", widget: string }
+          - { name: caption, label: Подпись, widget: string }
 
   - name: prices
     label: Цены
@@ -220,3 +247,4 @@ collections:
               - { name: logo, label: Логотип (лучше SVG), widget: image }
               - { name: width, label: Ширина, widget: number, value_type: int, required: false }
               - { name: height, label: Высота, widget: number, value_type: int, required: false }
+              - { name: dark, label: "Светлый логотип (показать тёмным силуэтом)", widget: boolean, required: false, default: false, hint: "Включите для белых или светлых логотипов на прозрачном фоне: иначе их не видно на светлом сайте." }

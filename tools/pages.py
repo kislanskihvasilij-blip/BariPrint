@@ -6,6 +6,7 @@ import re
 from build import CONTENT, SITE, esc, faq_items, img_files, img_tag, load, md, pic, read
 
 USLUGI = "/uslugi"
+KEIS = "/keis"
 MAX_BTN = ('<a class="btn btn--primary" href="{{s.max}}" target="_blank" rel="noopener noreferrer" data-max>'
            '[[i max]]Написать в MAX</a>')
 
@@ -15,15 +16,22 @@ def lead_btn(slug="", cls="btn--glass"):
     return f'<button class="btn {cls}" type="button" data-lead{attr}>Заполнить заявку</button>'
 
 
-def directions():
+def folder(name):
+    """content/<name>/*.json, each with its file name as "slug"."""
     out = []
-    for p in (CONTENT / "uslugi").glob("*.json"):
-        d = json.loads(read(p))
+    for p in (CONTENT / name).glob("*.json"):
         # the file name is the URL: the CMS does not rename files when the slug field is edited
         assert re.fullmatch(r"[a-z0-9-]+", p.stem), f"{p.name}: file name must be a-z, 0-9, -"
-        d["slug"] = p.stem
-        out.append(d)
-    out.sort(key=lambda d: int(d["order"]))
+        out.append({**json.loads(read(p)), "slug": p.stem})
+    return sorted(out, key=lambda d: int(d["order"]))
+
+
+def projects():
+    return folder("proekty")
+
+
+def directions():
+    out = folder("uslugi")
     slugs = {d["slug"] for d in out}
     for d in out:
         bad = set(d.get("related") or []) - slugs
@@ -85,16 +93,17 @@ def blocks(partials):
     def client(c):
         size = f' width="{int(c["width"])}" height="{int(c["height"])}"' if c.get("width") and c.get("height") else ""
         assert c["logo"].startswith("/assets/"), c["logo"]
-        return f'<li><img src="{esc(c["logo"])}"{size} alt="{esc(c["name"])}" loading="lazy"></li>'
+        dark = ' class="is-dark"' if c.get("dark") else ""  # white/light mark: drawn as an ink silhouette (site.css)
+        return f'<li><img{dark} src="{esc(c["logo"])}"{size} alt="{esc(c["name"])}" loading="lazy"></li>'
     clients = "\n".join(client(c) for c in load("clients.json")["items"])
 
-    projects = [json.loads(read(p)) for p in sorted((CONTENT / "proekty").glob("*.json"))]
-    home = sorted((p for p in projects if int(p.get("home") or 0) > 0), key=lambda p: int(p["home"]))
+    projs = projects()
+    home = sorted((p for p in projs if int(p.get("home") or 0) > 0), key=lambda p: int(p["home"]))
     proj_home = "\n".join(
-        f'<li><figure><div class="proj__frame crop crop--hover"><div class="proj__img">'
+        f'<li><a class="proj__link" href="{KEIS}/{p["slug"]}"><figure><div class="proj__frame crop crop--hover"><div class="proj__img">'
         f'{pic(p["image"], p["alt"], "(min-width: 1024px) 45vw, 92vw" if i == 0 else "(min-width: 1024px) 22vw, 46vw")}'
-        f'</div></div><figcaption>{esc(p["caption"])}</figcaption></figure></li>' for i, p in enumerate(home))
-    proj_keis = gallery(sorted(projects, key=lambda p: int(p["order"])))
+        f'</div></div><figcaption>{esc(p["caption"])}[[i arrow]]</figcaption></figure></a></li>' for i, p in enumerate(home))
+    proj_keis = "".join(pcard(p) for p in projs)
 
     dirs = directions()
     win = "\n".join(image(d["hero"], "", "(min-width: 1024px) 38vw, 1px", "is-on" if i == 0 else "", "" if i == 0 else "defer")
@@ -139,7 +148,11 @@ def vt_css():
                      f'{{view-transition-name:vt-{s}}}'
                      f'@media (max-width:1023px){{[id="{s}"] .svc__thumb img{{view-transition-name:vt-{s}}}}}'
                      f'@media (min-width:1024px){{.svc__win img:nth-of-type({i}).is-on{{view-transition-name:vt-{s}}}}}')
-    sel = ".svc__thumb img,.svc__win img,.ucard__img img,.uhero__media img"
+    for p in projects():  # project card (home, /keis, «Другие проекты») -> the project hero
+        s = p["slug"]
+        rules.append(f'.proj__link[href="{KEIS}/{s}"] img,.ucard[href="{KEIS}/{s}"] .ucard__img img,'
+                     f'.khero[data-proj="{s}"] .uhero__media img{{view-transition-name:vt-k-{s}}}')
+    sel = ".svc__thumb img,.svc__win img,.ucard__img img,.uhero__media img,.proj__img img"
     return ("@media (prefers-reduced-motion:no-preference){" + "".join(rules) +
             f"{sel}{{view-transition-class:vt-img}}}}")
 
@@ -149,6 +162,12 @@ def card(d):
     return (f'<li><a class="ucard" href="{USLUGI}/{d["slug"]}"><span class="ucard__img">'
             f'{image(d["hero"], d["hero_alt"], "(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw")}</span>'
             f'<span class="ucard__t">{esc(d["title"])}[[i arrow]]</span><span class="ucard__s">{esc(d["short"])}</span></a></li>')
+
+
+def pcard(p):
+    return (f'<li><a class="ucard" href="{KEIS}/{p["slug"]}"><span class="ucard__img">'
+            f'{image(p["image"], p["alt"], "(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw")}</span>'
+            f'<span class="ucard__t">{esc(p["title"])}[[i arrow]]</span><span class="ucard__s">{esc(p["summary"])}</span></a></li>')
 
 
 def cta_band(title, slug=""):
@@ -208,13 +227,17 @@ def direction_body(d, by_slug, price_tabs, partials):
     return "".join(out)
 
 
+def crumbs_ld(parent, parent_path, title, url):
+    crumbs = [("Главная", SITE + "/"), (parent, SITE + parent_path), (title, url)]
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]}
+
+
 def direction_ld(d, body, url):
-    crumbs = [("Главная", SITE + "/"), ("Услуги", SITE + USLUGI), (d["title"], url)]
     graph = [{"@type": "Service", "@id": url + "#service", "name": d["title"], "serviceType": d["title"],
               "description": d["seo_description"], "url": url, "image": SITE + d["hero"],
               "areaServed": {"@type": "City", "name": "Краснодар"}, "provider": {"@id": SITE + "/#org"}},
-             {"@type": "BreadcrumbList", "itemListElement": [
-                 {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]}]
+             crumbs_ld("Услуги", USLUGI, d["title"], url)]
     faq = faq_items(body)
     if faq:
         graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": faq})
@@ -249,4 +272,63 @@ def build_all(render, partials, content, settings):
         if m and img_files(m.group(1)):
             meta["preload"] = f'{m.group(1)} | (min-width: 1024px) 40vw, calc(100vw - 56px)'
         built.append(render(meta, body, partials, content, settings))
+    return built + build_projects(render, partials, content, settings, by_slug)
+
+
+# ---------- /keis/<slug> ----------
+PAGE_MAX = 45 * 1024  # project page HTML budget
+
+
+def project_body(p, others, d, partials):
+    """Hero, story + pull quote, task/solution pairs, concessions, result, photos, other projects, CTA."""
+    hero = image(p["image"], p["alt"], "(min-width: 1024px) 40vw, calc(100vw - 56px)", "", "eager")
+    chip = (f'<p class="khero__dir">Направление: <a class="chip" href="{USLUGI}/{d["slug"]}">{esc(d["title"])}</a></p>'
+            if d else "")
+    out = [f'<div class="wrap phead uhero khero" data-proj="{p["slug"]}"><div class="uhero__text">\n{{{{crumbs}}}}\n'
+           f'<h1>{esc(p["title"])}</h1>\n<p class="lead">{esc(p["summary"])}</p>{chip}</div>\n'
+           f'<div class="uhero__media crop"><div class="frame">{hero}</div></div></div>\n']
+    if p.get("story") or p.get("quote"):
+        quote = (f'<blockquote class="kquote"><p>{esc(p["quote"])}</p><footer>Команда Бари Принт</footer></blockquote>'
+                 if p.get("quote") else "")
+        out.append(f'<section class="wrap sec kstory" aria-labelledby="k-story"><div class="kstory__text">'
+                   f'<h2 class="h2" id="k-story">Что было нужно</h2><div class="prose">{md(p.get("story"))}</div></div>'
+                   f'{quote}</section>\n')
+    if p.get("challenges"):
+        pairs = "".join(f'<li class="kpair"><div class="kpair__task"><span class="kpair__n">{i:02d}</span>'
+                        f'<p class="kpair__k">Задача</p><h3>{esc(c["task"])}</h3></div><div class="kpair__sol">'
+                        f'<p class="kpair__k">Решение</p><p>{esc(c["solution"])}</p></div></li>'
+                        for i, c in enumerate(p["challenges"], 1))
+        out.append(section("k-tasks", "Задачи и решения", f'<ol class="kpairs">{pairs}</ol>'))
+    if p.get("concessions"):
+        items = "".join(f"<li>{esc(c)}</li>" for c in p["concessions"])
+        out.append(section("k-meet", "Шли навстречу", f'<ul class="kmeet">{items}</ul>'))
+    if p.get("result"):
+        out.append(f'<section class="wrap sec" aria-labelledby="k-result"><div class="kresult">'
+                   f'<h2 class="h2" id="k-result">Результат</h2><p>{esc(p["result"])}</p></div></section>\n')
+    photos = [{"image": p["image"], "alt": p["alt"], "caption": p["caption"]}] + (p.get("gallery") or [])
+    out.append(section("k-photo", "Фото", f'<ul class="masonry">\n{gallery(photos)}\n</ul>'))
+    out.append(section("k-more", "Другие проекты", f'<ul class="ucards">{"".join(pcard(o) for o in others)}</ul>'))
+    out.append(cta_band("Нужен похожий проект?", d["slug"] if d else ""))
+    out.append(partials["lbox"])
+    return "".join(out)
+
+
+def build_projects(render, partials, content, settings, by_slug):
+    projs = projects()
+    built = []
+    for i, p in enumerate(projs):
+        assert p.get("summary"), f'{p["slug"]}: summary is required'
+        path = f'{KEIS}/{p["slug"]}'
+        others = (projs[i + 1:] + projs[:i])[:3]
+        body = project_body(p, others, by_slug.get(p.get("direction")), partials)
+        meta = {"title": f'{p["title"]}: задачи и решения | Бари Принт',
+                "description": f'Проект Бари Принт. {p["summary"]}', "path": path, "crumb": p["title"],
+                "parent": f"Проекты|{KEIS}", "page": "proekt",
+                "ld": {"@context": "https://schema.org", "@graph": [crumbs_ld("Проекты", KEIS, p["title"], SITE + path)]}}
+        m = re.fullmatch(r"/assets/img/([\w-]+)-\d+\.webp", p["image"])
+        if m and img_files(m.group(1)):
+            meta["preload"] = f'{m.group(1)} | (min-width: 1024px) 40vw, calc(100vw - 56px)'
+        page = render(meta, body, partials, content, settings)
+        assert page[2] <= PAGE_MAX, f"{path}: {page[2]} bytes, over the {PAGE_MAX} budget"
+        built.append(page)
     return built

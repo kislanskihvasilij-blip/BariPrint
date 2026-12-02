@@ -104,3 +104,40 @@ html:not(.js) [data-lead]{display:none}
 @media (max-width:639px){.offer{padding:18px;gap:6px}.offer__n{padding-bottom:8px}}
 /* 10 directions on 3 columns: the first and last cards run wide so no row is left with an orphan */
 @media (min-width:1024px){.ucards--all>li:is(:first-child,:last-child){grid-column:span 2}.ucards--all>li:is(:first-child,:last-child) .ucard__img{aspect-ratio:33/10}}
+
+/* /keis: the first project runs wide so five cards fill the rows */
+@media (min-width:640px){.ucards--keis>li:first-child{grid-column:span 2}.ucards--keis>li:first-child .ucard__img{aspect-ratio:33/10}}
+@media (min-width:640px) and (max-width:1023px){.ucards--keis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* project pages (/keis/<slug>): hero reuses .uhero; story + pull quote, task/solution pairs, concessions, result */
+.khero__dir{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px;color:var(--ink-3);font-size:var(--fs-sm)}
+.khero__dir .chip{color:var(--ink);text-decoration:none;transition:background-color var(--d-2),color var(--d-2)}
+.khero__dir .chip:hover{background:var(--ink);color:#fff}
+.kstory{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:start}
+.kstory__text{grid-column:1/7}
+.kstory__text .h2{margin-bottom:24px}
+.kquote{grid-column:8/13;position:sticky;top:calc(var(--hdr-h) + 24px);padding-top:clamp(20px,3vw,36px);border-top:2px solid var(--ink)}
+.kquote p{font-size:clamp(1.625rem,1.1rem + 1.6vw,2.5rem);font-weight:650;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.kquote p::before{content:"«"}.kquote p::after{content:"»"}
+.kquote footer{margin-top:20px;color:var(--accent-text);font-size:var(--fs-sm);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:1023px){.kstory__text,.kquote{grid-column:1/-1}.kquote{position:static}}
+.kpairs{display:grid;gap:16px}
+.kpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:var(--r-lg);background:var(--sheet);box-shadow:var(--sh-1);overflow:hidden}
+.kpair>div{padding:clamp(20px,2.6vw,32px)}
+.kpair__task{position:relative}
+.kpair>.kpair__task{padding-right:64px}
+.kpair__sol{background:var(--sheet-2)}
+.kpair__sol p:last-child{color:var(--ink-2)}
+.kpair__k{margin-bottom:10px;color:var(--ink-3);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.kpair__sol .kpair__k{color:var(--accent-text)}
+.kpair h3{font-size:1.1875rem;font-weight:650;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.kpair__n{position:absolute;top:clamp(20px,2.6vw,32px);right:clamp(20px,2.6vw,32px);font-family:var(--mono);font-size:.8125rem;color:var(--ink-3)}
+@media (max-width:639px){.kpair{grid-template-columns:1fr}}
+.kmeet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kmeet li{position:relative;padding:clamp(20px,2.4vw,28px);padding-top:clamp(32px,3.4vw,44px);border-radius:var(--r-lg);background:var(--sheet);box-shadow:var(--sh-1);color:var(--ink-2);line-height:1.5}
+.kmeet li::before{content:"";position:absolute;top:clamp(20px,2.4vw,28px);left:clamp(20px,2.4vw,28px);width:28px;height:3px;border-radius:2px;background:var(--accent)}
+@media (max-width:1023px){.kmeet{grid-template-columns:1fr}}
+.kresult{display:grid;grid-template-columns:repeat(12,1fr);gap:16px var(--gutter);padding:clamp(28px,5vw,64px);border-radius:var(--r-xl);background:var(--ink);color:#fff}
+.kresult .h2{grid-column:1/5;color:#fff}
+.kresult p{grid-column:5/13;font-size:var(--fs-lead);line-height:1.5;color:#E3E6EA;text-wrap:pretty}
+@media (max-width:1023px){.kresult .h2,.kresult p{grid-column:1/-1}}

@@ -350,7 +350,7 @@
     addEventListener('resize', () => { if (hasPopover ? sheet.matches(':popover-open') : sheet.open) place(); });
   }
 
-  /* ---------- services: hover/focus swaps the sticky preview with a bottom-up wipe ---------- */
+  /* ---------- services: hover/focus/scroll swaps the sticky preview with a bottom-up wipe ---------- */
   function services() {
     const win = $('.svc__win');
     if (!win) return;
@@ -361,7 +361,8 @@
     const load = () => {
       if (loaded) return;
       loaded = true;
-      imgs.forEach((im) => { if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; } });
+      // eager: clipped-away lazy images in the sticky frame may never start loading before their turn comes
+      imgs.forEach((im) => { if (im.dataset.srcset) { im.loading = 'eager'; im.srcset = im.dataset.srcset; im.src = im.dataset.src; } });
     };
     const show = (i) => {
       if (i === cur || !imgs[i]) return;
@@ -376,6 +377,17 @@
       r.addEventListener('pointerenter', () => show(i));
       r.addEventListener('focusin', () => show(i));
     });
+    // scrolling: the row crossing the viewport's middle line takes over (reduced motion: the global guard drops the wipe)
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!win.offsetWidth) return; // preview frame hidden below 1024px: nothing to swap, keep deferred images unloaded
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        load();
+        show(rows.indexOf(e.target));
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    rows.forEach((r) => io.observe(r));
   }
 
   /* ---------- numbers odometer: every digit rolls through 0-9 and lands on its target ---------- */
